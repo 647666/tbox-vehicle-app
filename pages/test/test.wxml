@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="test-header">
+    <text class="header-title">系统性能测试</text>
+    <button bindtap="runTests" loading="{{testing}}">{{testing ? '测试中...' : '开始测试'}}</button>
+  </view>
+  
+  <view class="results-container" wx:if="{{testResults}}">
+    <view class="results-header">
+      <text>测试结果</text>
+    </view>
+    
+    <view class="test-results">
+      <block wx:for="{{testResults}}" wx:key="name">
+        <view class="test-item {{item.passed ? 'passed' : 'failed'}}">
+          <text class="test-icon">{{item.passed ? '✓' : '✗'}}</text>
+          <text class="test-name">{{item.name}}</text>
+          <text class="test-duration">{{item.duration}}ms</text>
+        </view>
+      </block>
+    </view>
+  </view>
+</view> 

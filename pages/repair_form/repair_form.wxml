@@ -1,0 +1,94 @@
+<view class="container">
+  <view class="header">
+    <view class="header-title">报修信息</view>
+    <view class="header-subtitle">请填写报修信息，我们将尽快为您服务</view>
+  </view>
+  
+  <!-- 维修信息表单 -->
+  <view class="form-section">
+    <!-- 联系信息 -->
+    <view class="form-group">
+      <view class="form-title">联系信息</view>
+      
+      <view class="form-item">
+        <view class="item-label">姓名</view>
+        <input class="item-input" placeholder="请输入您的姓名" bindinput="inputName" value="{{name}}" />
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label">联系电话</view>
+        <input class="item-input" type="number" placeholder="请输入您的联系电话" bindinput="inputPhone" value="{{phone}}" />
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label">服务地址</view>
+        <view class="item-address" bindtap="chooseAddress">
+          <text class="address-text">{{address}}</text>
+          <view class="edit-icon">
+            <image src="/assets/icons/edit.png" mode="aspectFit"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 车辆信息 -->
+    <view class="form-group">
+      <view class="form-title">车辆信息</view>
+      
+      <view class="form-item">
+        <view class="item-label">车型</view>
+        <picker mode="selector" range="{{vehicleTypes}}" bindchange="selectVehicleType">
+          <view class="picker-view">
+            <text>{{vehicleType || '请选择车型'}}</text>
+            <text class="picker-arrow">></text>
+          </view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label">故障类型</view>
+        <picker mode="selector" range="{{faultTypes}}" bindchange="selectFaultType">
+          <view class="picker-view">
+            <text>{{faultType || '请选择故障类型'}}</text>
+            <text class="picker-arrow">></text>
+          </view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label">故障描述</view>
+        <textarea class="item-textarea" placeholder="请详细描述故障情况，以便我们更好地帮助您解决问题" bindinput="inputDescription" value="{{description}}"></textarea>
+      </view>
+    </view>
+    
+    <!-- 预约信息 -->
+    <view class="form-group">
+      <view class="form-title">预约信息</view>
+      
+      <view class="form-item">
+        <view class="item-label">预约日期</view>
+        <picker mode="date" start="{{today}}" end="{{endDate}}" bindchange="selectDate">
+          <view class="picker-view">
+            <text>{{date || '请选择日期'}}</text>
+            <text class="picker-arrow">></text>
+          </view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <view class="item-label">预约时间</view>
+        <picker mode="selector" range="{{timeSlots}}" bindchange="selectTimeSlot">
+          <view class="picker-view">
+            <text>{{timeSlot || '请选择时间段'}}</text>
+            <text class="picker-arrow">></text>
+          </view>
+        </picker>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 提交按钮 -->
+  <view class="submit-container">
+    <button class="submit-btn" bindtap="submitForm">提交报修</button>
+  </view>
+</view> 

@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="header">
+    <view class="header-title">车辆共享</view>
+    <view class="header-subtitle">您的好友邀请您使用共享车辆</view>
+  </view>
+  
+  <!-- 车辆信息 -->
+  <view class="vehicle-info">
+    <view class="vehicle-image">
+      <image src="/assets/icons/vehicle.png" mode="aspectFit"></image>
+    </view>
+    <view class="vehicle-name">{{vehicleName}}</view>
+    <view class="vehicle-owner">车主：{{ownerName}}</view>
+  </view>
+  
+  <!-- 使用说明 -->
+  <view class="usage-info">
+    <view class="section-title">使用说明</view>
+    <view class="info-content">
+      <view class="info-item">1. 接受邀请后，您将成为该车辆的授权用户</view>
+      <view class="info-item">2. 您可以通过小程序控制车辆，包括启动、锁车等操作</view>
+      <view class="info-item">3. 车主可以随时取消您的使用权限</view>
+      <view class="info-item">4. 请遵守交通规则，安全驾驶</view>
+    </view>
+  </view>
+  
+  <!-- 接受按钮 -->
+  <view class="button-container">
+    <button class="accept-button" bindtap="acceptInvitation">接受邀请</button>
+    <button class="cancel-button" bindtap="cancelInvitation">拒绝</button>
+  </view>
+</view> 

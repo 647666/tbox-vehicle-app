@@ -1,0 +1,34 @@
+<!--pages/faq/faq.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="header-title">常见问题</view>
+    <view class="header-subtitle">快速了解维修服务相关问题</view>
+  </view>
+  
+  <view class="faq-list">
+    <view class="faq-item" wx:for="{{faqList}}" wx:key="id">
+      <view class="faq-question" bindtap="toggleAnswer" data-id="{{item.id}}">
+        <view class="question-text">{{item.question}}</view>
+        <view class="question-icon {{item.isOpen ? 'open' : ''}}">+</view>
+      </view>
+      <view class="faq-answer {{item.isOpen ? 'open' : ''}}">
+        <text>{{item.answer}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 联系我们 -->
+  <view class="contact-section">
+    <view class="section-title">还有其他问题?</view>
+    <view class="contact-info">
+      <view class="contact-item" bindtap="callCustomerService">
+        <image class="contact-icon" src="/assets/icons/service.png" mode="aspectFit"></image>
+        <view class="contact-text">客服热线: 400-123-4567</view>
+      </view>
+      <view class="contact-item">
+        <image class="contact-icon" src="/assets/icons/service.png" mode="aspectFit"></image>
+        <view class="contact-text">客服时间: 8:00-20:00</view>
+      </view>
+    </view>
+  </view>
+</view>

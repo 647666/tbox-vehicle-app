@@ -1,0 +1,122 @@
+.container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 30rpx;
+}
+
+/* 头部区域 */
+.header {
+  background-color: #c20c0c;
+  padding: 60rpx 30rpx;
+  color: white;
+}
+
+.header-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.header-subtitle {
+  font-size: 28rpx;
+  opacity: 0.8;
+}
+
+/* 声音设置列表 */
+.sound-settings {
+  background-color: white;
+  margin-top: 20rpx;
+  padding: 0 30rpx;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-info {
+  flex: 1;
+}
+
+.setting-title {
+  font-size: 32rpx;
+  margin-bottom: 6rpx;
+}
+
+.setting-desc {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 音量调节 */
+.volume-section {
+  background-color: white;
+  margin-top: 20rpx;
+  padding: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 30rpx;
+}
+
+.volume-slider {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.volume-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.volume-icon.low {
+  margin-right: 20rpx;
+}
+
+.volume-icon.high {
+  margin-left: 20rpx;
+}
+
+slider {
+  flex: 1;
+}
+
+.volume-value {
+  text-align: center;
+  font-size: 28rpx;
+  color: #666;
+  margin-top: 10rpx;
+}
+
+/* 说明信息 */
+.info-section {
+  background-color: white;
+  margin-top: 20rpx;
+  padding: 30rpx;
+}
+
+.info-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.info-content {
+  color: #666;
+}
+
+.info-item {
+  font-size: 28rpx;
+  line-height: 1.6;
+  margin-bottom: 10rpx;
+} 

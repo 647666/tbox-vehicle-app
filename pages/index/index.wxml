@@ -1,0 +1,126 @@
+<!--index.wxml-->
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+    <!-- 顶部导航栏 -->
+    <view class="nav-bar">
+              <view class="vehicle-id">{{vehicleName}}</view>
+      <view class="scan-icon">○</view>
+    </view>
+
+    <!-- 状态标签 -->
+    <view class="status-tags">
+      <view class="status-tag online">车辆在线</view>
+      <view class="status-tag locked">已锁车</view>
+    </view>
+
+    <!-- 主要内容区域：地图 -->
+    <view class="map-container" bindtap="navigateToVehicleLocation">
+      <map wx:if="{{mapStyleId}}" id="vehicleMap" class="map" longitude="{{longitude}}" latitude="{{latitude}}" scale="14" show-location="true" markers="{{markers}}" layer-style="{{mapStyleId}}"></map>
+      <map wx:else id="vehicleMap" class="map" longitude="{{longitude}}" latitude="{{latitude}}" scale="14" show-location="true" markers="{{markers}}"></map>
+    </view>
+
+    <!-- 电量显示 -->
+    <view class="battery-container">
+      <view class="battery-icon">
+        <image src="/assets/icons/battery.png" mode="aspectFit"></image>
+      </view>
+      <view class="battery-percentage">100%</view>
+    </view>
+
+    <!-- 客服联系 -->
+    <view class="customer-service">
+      <image class="service-icon" src="/assets/icons/service.png" mode="aspectFit"></image>
+      <view class="service-text">
+        <text>联系</text>
+        <text>客服</text>
+      </view>
+    </view>
+
+    <!-- 更新时间信息 -->
+    <view class="update-info" bindtap="refreshMapAndTime">
+      <image class="refresh-icon" src="/assets/icons/refresh.png" mode="aspectFit"></image>
+      <text class="update-text">最后更新时间: {{currentTime}}</text>
+    </view>
+
+    <!-- 功能按钮区域 -->
+    <view class="function-area">
+      <!-- 左侧功能按钮 -->
+      <view class="left-functions">
+        <view class="function-item" bindtap="findVehicle">
+          <view class="function-icon bell-icon">
+            <image src="/assets/icons/bell.png" mode="scaleToFill"></image>
+          </view>
+          <text class="function-text">寻找车辆</text>
+        </view>
+        
+        <view class="function-item" bindtap="navigateToNFCManagement">
+          <view class="function-icon">
+            <image src="/assets/icons/nfc_icon.png" mode="aspectFit"></image>
+          </view>
+          <text class="function-text">NFC管理</text>
+        </view>
+        
+        <view class="function-item" bindtap="shareVehicle">
+          <view class="function-icon share-icon">
+            <image src="/assets/icons/share.png" mode="aspectFit"></image>
+          </view>
+          <text class="function-text">分享车辆</text>
+        </view>
+        
+        <view class="function-item" bindtap="configVehicle">
+          <view class="function-icon settings-icon">
+            <image src="/assets/icons/settings.png" mode="aspectFit"></image>
+          </view>
+          <text class="function-text">车辆配置</text>
+        </view>
+      </view>
+      
+      <!-- 右侧功能按钮 -->
+      <view class="right-functions">
+        <!-- 滑动开锁按钮（初始状态） -->
+        <view wx:if="{{showUnlockButton}}" class="slide-start-button {{isStarting ? 'sliding' : ''}}" bindtouchstart="startSlide" bindtouchmove="moveSlide" bindtouchend="endSlide">
+          <view class="slide-button" style="left: {{slideDistance}}rpx">
+            <view class="power-icon">
+              <image src="{{buttonIcon}}" mode="aspectFit"></image>
+            </view>
+          </view>
+          <view class="slide-text">» {{buttonText}}</view>
+        </view>
+        
+        <!-- 点击关锁按钮（开锁后状态） -->
+        <view wx:if="{{showLockButton}}" class="lock-button" bindtap="handleButtonClick">
+          <view class="lock-icon">
+            <image src="/assets/icons/power.png" mode="aspectFit"></image>
+          </view>
+          <view class="lock-text">{{buttonText}}</view>
+        </view>
+        
+        <!-- 座椅按钮 -->
+        <view class="seat-button" bindtap="openSeat">
+          <view class="seat-icon">
+            <image src="/assets/icons/seat.png" mode="aspectFit"></image>
+          </view>
+          <text class="seat-text">开启坐垫</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 车辆位置信息 -->
+    <view class="location-card">
+      <view class="location-title">车辆当前位置</view>
+      <view class="location-address">武汉理工大学创新创业园</view>
+      <view class="location-detail" bindtap="viewLocationDetail">
+        <text>查看详情</text>
+        <text class="arrow">></text>
+      </view>
+      <view class="location-thumbnail">
+        <image src="/assets/icons/location-thumbnail.png" mode="aspectFit"></image>
+      </view>
+    </view>
+
+    <!-- 开锁成功弹窗 -->
+    <view wx:if="{{showUnlockSuccess}}" class="unlock-success-popup">
+      <view class="popup-content">开锁成功</view>
+    </view>
+  </view>
+</scroll-view>

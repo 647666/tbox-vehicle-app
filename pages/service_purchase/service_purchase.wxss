@@ -1,0 +1,177 @@
+.container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 150rpx; /* 为底部支付按钮留出空间 */
+}
+
+/* 头部区域 */
+.header {
+  background-color: #c20c0c;
+  padding: 60rpx 30rpx;
+  color: white;
+}
+
+.header-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.header-subtitle {
+  font-size: 28rpx;
+  opacity: 0.8;
+}
+
+/* 当前服务状态 */
+.current-service {
+  background-color: white;
+  margin-top: 20rpx;
+  padding: 30rpx;
+}
+
+.service-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.status-label {
+  font-size: 30rpx;
+  color: #333;
+}
+
+.status-value {
+  font-size: 30rpx;
+  color: #c20c0c;
+  font-weight: bold;
+}
+
+.service-desc {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 套餐选择 */
+.package-selection {
+  background-color: white;
+  margin-top: 20rpx;
+  padding: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 30rpx;
+}
+
+.package-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 20rpx;
+}
+
+.package-item {
+  position: relative;
+  height: 160rpx;
+  background-color: #f5f5f5;
+  border-radius: 10rpx;
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 2rpx solid transparent;
+}
+
+.package-item.active {
+  border-color: #c20c0c;
+  background-color: rgba(194, 12, 12, 0.05);
+}
+
+.package-name {
+  font-size: 32rpx;
+  margin-bottom: 10rpx;
+}
+
+.package-price {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #c20c0c;
+}
+
+.package-tag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #c20c0c;
+  color: white;
+  font-size: 22rpx;
+  padding: 6rpx 12rpx;
+  border-top-right-radius: 8rpx;
+  border-bottom-left-radius: 8rpx;
+}
+
+.package-tag.recommended {
+  background-color: #ff9500;
+}
+
+/* 服务说明 */
+.service-info {
+  background-color: white;
+  margin-top: 20rpx;
+  padding: 30rpx;
+}
+
+.info-content {
+  color: #666;
+}
+
+.info-item {
+  font-size: 28rpx;
+  line-height: 1.6;
+  margin-bottom: 10rpx;
+}
+
+/* 支付区域 */
+.payment-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: white;
+  padding: 20rpx 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.payment-info {
+  display: flex;
+  align-items: baseline;
+}
+
+.payment-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-right: 10rpx;
+}
+
+.payment-amount {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #c20c0c;
+}
+
+.payment-button {
+  width: 240rpx;
+  height: 80rpx;
+  background-color: #c20c0c;
+  color: white;
+  font-size: 30rpx;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+} 

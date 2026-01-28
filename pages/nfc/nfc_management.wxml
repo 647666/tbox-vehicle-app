@@ -1,0 +1,220 @@
+<!--pages/nfc/nfc_management.wxml-->
+<view class="container">
+    <!-- 头部 -->
+    <view class="header">
+        <view class="back-btn" bindtap="navigateBack">
+            <text class="back-icon">←</text>
+        </view>
+        <view class="title">NFC管理</view>
+        <view class="help-btn" bindtap="showTutorial">
+            <text class="help-icon">?</text>
+        </view>
+    </view>
+
+    <!-- NFC添加状态显示 -->
+    <view class="add-status" wx:if="{{addStatus !== 'idle'}}">
+        <view class="status-content">
+            <view class="status-icon {{addStatus}}">
+                <text wx:if="{{addStatus === 'waiting'}}">⏳</text>
+                <text wx:elif="{{addStatus === 'success'}}">✅</text>
+                <text wx:elif="{{addStatus === 'error'}}">❌</text>
+            </view>
+            <view class="status-message">{{addMessage}}</view>
+        </view>
+        <view class="status-progress" wx:if="{{addStatus === 'waiting'}}">
+            <view class="progress-bar">
+                <view class="progress-fill"></view>
+            </view>
+        </view>
+    </view>
+
+    <!-- NFC查询状态显示 -->
+    <view class="query-status" wx:if="{{queryStatus !== 'idle'}}">
+        <view class="status-content">
+            <view class="status-icon {{queryStatus}}">
+                <text wx:if="{{queryStatus === 'querying'}}">🔍</text>
+                <text wx:elif="{{queryStatus === 'success'}}">✅</text>
+                <text wx:elif="{{queryStatus === 'error'}}">❌</text>
+            </view>
+            <view class="status-message">{{queryMessage}}</view>
+        </view>
+        <view class="status-progress" wx:if="{{queryStatus === 'querying'}}">
+            <view class="progress-bar">
+                <view class="progress-fill"></view>
+            </view>
+        </view>
+    </view>
+
+    <!-- NFC删除状态显示 -->
+    <view class="delete-status" wx:if="{{deleteStatus !== 'idle'}}">
+        <view class="status-content">
+            <view class="status-icon {{deleteStatus}}">
+                <text wx:if="{{deleteStatus === 'deleting'}}">🗑️</text>
+                <text wx:elif="{{deleteStatus === 'pending'}}">⏳</text>
+                <text wx:elif="{{deleteStatus === 'success'}}">✅</text>
+                <text wx:elif="{{deleteStatus === 'error'}}">❌</text>
+                <text wx:elif="{{deleteStatus === 'timeout'}}">⏰</text>
+            </view>
+            <view class="status-message">{{deleteMessage}}</view>
+        </view>
+        <view class="status-progress" wx:if="{{deleteStatus === 'deleting' || deleteStatus === 'pending'}}">
+            <view class="progress-bar">
+                <view class="progress-fill"></view>
+            </view>
+        </view>
+    </view>
+
+    <!-- 添加卡片弹窗 -->
+    <view class="modal-overlay" wx:if="{{showAddCardModal}}" bindtap="hideAddCardModal">
+        <view class="modal-content" catchtap="stopPropagation">
+            <view class="modal-header">
+                <text class="modal-title">添加NFC卡片</text>
+                <view class="modal-close" bindtap="hideAddCardModal">×</view>
+            </view>
+            
+            <view class="modal-body">
+                <view class="input-group">
+                    <label class="input-label">NFC卡号</label>
+                    <input class="input-field" 
+                           type="text" 
+                           placeholder="请输入NFC卡号，如：0x123456789ABCD" 
+                           value="{{addCardNumber}}"
+                           bindinput="onAddCardNumberInput"
+                           disabled="{{isAddingCard}}" />
+                </view>
+                
+                <view class="input-tips">
+                    <text class="tip-text">支持格式：</text>
+                    <text class="tip-item">• 0x123456789ABCD</text>
+                    <text class="tip-item">• 123456789ABCD</text>
+                    <text class="tip-item">• 123456789</text>
+                </view>
+                
+                <!-- 添加状态显示 -->
+                <view class="add-status-message" wx:if="{{addCardStatus !== 'idle'}}">
+                    <view class="status-icon {{addCardStatus}}">
+                        <text wx:if="{{addCardStatus === 'adding'}}">⏳</text>
+                        <text wx:elif="{{addCardStatus === 'success'}}">✅</text>
+                        <text wx:elif="{{addCardStatus === 'error'}}">❌</text>
+                    </view>
+                    <text class="status-text">{{addCardMessage}}</text>
+                </view>
+            </view>
+            
+            <view class="modal-footer">
+                <button class="btn-cancel" bindtap="hideAddCardModal" disabled="{{isAddingCard}}">取消</button>
+                <button class="btn-confirm" bindtap="addNFCCard" disabled="{{isAddingCard}}">
+                    {{isAddingCard ? '添加中...' : '添加'}}
+                </button>
+            </view>
+        </view>
+    </view>
+
+    <!-- NFC卡片滑动展示区域 -->
+    <view class="nfc-swiper-container">
+        <view class="swiper-header">
+            <text class="swiper-title">我的NFC卡</text>
+            <text class="swiper-count" wx:if="{{nfcCount > 0}}">({{nfcCount}})</text>
+            <view class="refresh-button" bindtap="refreshNFCList">
+                <text class="refresh-icon">🔄</text>
+            </view>
+        </view>
+        
+        <view class="swiper-content" wx:if="{{nfcList.length > 0}}">
+            <swiper class="nfc-swiper" 
+                    indicator-dots="{{true}}" 
+                    indicator-color="rgba(255, 255, 255, 0.3)"
+                    indicator-active-color="#667eea"
+                    autoplay="{{false}}"
+                    interval="3000"
+                    duration="500"
+                    circular="{{true}}"
+                    previous-margin="0rpx"
+                    next-margin="0rpx"
+                    bindchange="onSwiperChange"
+                    current="{{currentSwiperIndex}}">
+                <swiper-item wx:for="{{nfcList}}" wx:key="id" class="swiper-item">
+                    <view class="nfc-card {{item.isNew ? 'new-card' : ''}}">
+                        <!-- 卡片编号 -->
+                        <view class="card-number">卡{{item.cardNumber || (index + 1)}}</view>
+                        
+                        <!-- 新卡指示器 -->
+                        <view class="query-indicator" wx:if="{{item.isNew}}"></view>
+                        
+                        <view class="card-header">
+                            <view class="card-info" bindtap="showNFCCardDetail" data-id="{{item.id}}">
+                                <view class="card-name">{{item.name || '未命名NFC卡'}}</view>
+                                <view class="card-id">{{item.nfc_id || item.nfcId}}</view>
+                            </view>
+                            <view class="card-permission {{item.permission}}" bindtap="toggleNFCPermission" data-id="{{item.id}}">
+                                {{item.permission === 'read' ? '只读' : '读写'}}
+                            </view>
+                        </view>
+                        <view class="card-body">
+                            <view class="card-time">{{item.createTime}}</view>
+                            <view class="card-source" wx:if="{{item.source === 'hardware'}}">
+                                <text class="source-tag">硬件查询</text>
+                            </view>
+                            <view class="card-source" wx:elif="{{item.isNew}}">
+                                <text class="new-tag">新发现</text>
+                            </view>
+                        </view>
+                        <view class="card-actions">
+                            <view class="action-btn rename-btn" bindtap="renameNFCCard" data-id="{{item.id}}">
+                                <text class="action-icon">✏️</text>
+                                <text class="action-text">重命名</text>
+                            </view>
+                            <view class="action-btn detail-btn" bindtap="showNFCCardDetail" data-id="{{item.id}}">
+                                <text class="action-icon">ℹ️</text>
+                                <text class="action-text">详情</text>
+                            </view>
+                            <view class="action-btn delete-btn" bindtap="deleteNFCCard" data-id="{{item.id}}">
+                                <text class="action-icon">🗑️</text>
+                                <text class="action-text">删除</text>
+                            </view>
+                        </view>
+                    </view>
+                </swiper-item>
+            </swiper>
+        </view>
+        
+        <view class="empty-state" wx:else>
+            <image class="empty-icon" src="/assets/icons/nfc_icon.png" mode="aspectFit"></image>
+            <text class="empty-text">暂无NFC卡</text>
+            <text class="empty-hint">点击下方"🔍"按钮寻找NFC卡</text>
+        </view>
+    </view>
+
+    <!-- 操作按钮区域 -->
+    <view class="action-buttons">
+        <!-- 查询NFC卡号按钮 -->
+        <view class="query-button {{isQueryingNFC ? 'querying' : ''}}" bindtap="queryNFCCards">
+            <text class="query-icon" wx:if="{{!isQueryingNFC}}">🔍</text>
+            <text class="query-icon" wx:else>⏳</text>
+            <text class="query-text" wx:if="{{!isQueryingNFC}}">查询NFC卡</text>
+            <text class="query-text" wx:else>查询中...</text>
+        </view>
+        
+        <!-- 添加NFC卡片按钮 -->
+        <view class="add-card-button" bindtap="showAddCardModal">
+            <text class="add-card-icon">➕</text>
+            <text class="add-card-text">添加卡片</text>
+        </view>
+        
+        <!-- 寻找NFC卡按钮 -->
+        <view class="add-button {{isAddingNFC ? 'adding' : ''}}" bindtap="findNewCard">
+            <text class="add-icon" wx:if="{{!isAddingNFC}}">🔍</text>
+            <text class="add-icon" wx:else>⏳</text>
+            <text class="add-text" wx:if="{{!isAddingNFC}}">寻找NFC卡</text>
+            <text class="add-text" wx:else>正在寻找...</text>
+        </view>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-overlay" wx:if="{{isLoading}}">
+        <view class="loading-content">
+            <view class="loading-spinner"></view>
+            <text class="loading-text">加载中...</text>
+        </view>
+    </view>
+</view> 

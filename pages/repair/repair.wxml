@@ -1,0 +1,64 @@
+<view class="container">
+  <!-- 地图区域 -->
+  <map id="repairMap" class="repair-map" longitude="{{longitude}}" latitude="{{latitude}}" scale="{{scale}}" markers="{{markers}}" show-location="true" bindregionchange="onMapRegionChange"></map>
+  
+  <!-- 维修师傅信息卡片 -->
+  <view class="repair-card technician-card">
+    <view class="card-title">附近{{technicianCount}}名维修师傅:</view>
+    <view class="technician-list">
+      <view class="technician-item" wx:for="{{technicians}}" wx:key="id">
+        <image class="technician-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 维修点信息 -->
+  <view class="repair-point-info">
+    <text>附近维修点：2</text>
+  </view>
+  
+  <!-- 右侧菜单 -->
+  <view class="side-menu">
+    <view class="menu-item" bindtap="showPriceList">
+      <view class="menu-icon price-icon">¥</view>
+      <view class="menu-text">价目表</view>
+    </view>
+    
+    <view class="menu-item" bindtap="showFAQ">
+      <view class="menu-icon faq-icon">?</view>
+      <view class="menu-text">常见问题</view>
+    </view>
+    
+    <view class="menu-item" bindtap="showOrderList">
+      <view class="menu-icon order-icon">
+        <image src="/assets/icons/repair.png" mode="aspectFit"></image>
+      </view>
+      <view class="menu-text">报修订单</view>
+    </view>
+  </view>
+  
+  <!-- 联系客服浮动按钮 -->
+  <view class="customer-service-btn" bindtap="contactCustomerService">
+    <image class="cs-icon" src="/assets/icons/service.png" mode="aspectFit"></image>
+    <text>联系\n客服</text>
+  </view>
+  
+  <!-- 底部服务地址 -->
+  <view class="address-bar">
+    <view class="address-icon">
+      <image src="/assets/icons/location.png" mode="aspectFit"></image>
+    </view>
+    <view class="address-info">
+      <view class="address-label">服务地址</view>
+      <view class="address-value">{{serviceAddress}}</view>
+    </view>
+    <view class="address-edit" bindtap="editAddress">
+      <image src="/assets/icons/edit.png" mode="aspectFit"></image>
+    </view>
+  </view>
+  
+  <!-- 底部报修按钮 -->
+  <view class="repair-btn-container">
+    <button class="repair-btn" bindtap="submitRepairOrder">立即报修</button>
+  </view>
+</view> 

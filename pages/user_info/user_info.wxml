@@ -1,0 +1,64 @@
+<view class="container">
+  <!-- 顶部导航 -->
+  <view class="nav-header">
+    <view class="back-btn" bindtap="navigateBack">
+      <view class="back-arrow">〈</view>
+    </view>
+    <view class="page-title">用户信息</view>
+    <view class="placeholder"></view>
+  </view>
+  
+  <!-- 用户头像 -->
+  <view class="user-avatar-section">
+    <view class="avatar-wrapper">
+      <image class="user-avatar" src="/assets/icons/ima_logo.png" mode="aspectFit"></image>
+    </view>
+    <view class="avatar-text">用户头像</view>
+    <view class="logo-wrapper">
+      <image class="lima-logo" src="/assets/icons/ima_logo.png" mode="aspectFit"></image>
+    </view>
+  </view>
+  
+  <!-- 用户信息列表 -->
+  <view class="info-list">
+    <view class="info-item">
+      <view class="info-label">用户姓名</view>
+      <view class="info-value">{{userInfo}}</view>
+      <view class="item-arrow">></view>
+    </view>
+    
+    <view class="info-item">
+      <view class="info-label">绑定手机</view>
+      <view class="info-value">{{phoneNumber}}</view>
+      <view class="item-arrow">></view>
+    </view>
+  </view>
+  
+  <!-- 其他功能列表 -->
+  <view class="info-list">
+    <view class="info-item" bindtap="navigateToAbout">
+      <view class="info-label">关于我们</view>
+      <view class="item-arrow">></view>
+    </view>
+    
+    <view class="info-item" bindtap="navigateToService">
+      <view class="info-label">服务协议</view>
+      <view class="item-arrow">></view>
+    </view>
+    
+    <view class="info-item" bindtap="navigateToAddress">
+      <view class="info-label">地址管理</view>
+      <view class="item-arrow">></view>
+    </view>
+    
+    <view class="info-item" bindtap="contactCustomerService">
+      <view class="info-label">联系客服</view>
+      <view class="item-arrow">></view>
+    </view>
+  </view>
+  
+  <!-- 退出登录按钮 -->
+  <view class="logout-btn-wrapper">
+    <button class="logout-btn" bindtap="logout">退出并重新登录</button>
+  </view>
+</view> 

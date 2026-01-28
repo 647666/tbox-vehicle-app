@@ -1,0 +1,260 @@
+<view class="container" wx:if="{{!showUserInfoPage}}">
+  <!-- 顶部用户信息区域 -->
+  <view class="header" bindtap="navigateToUserInfo">
+    <view class="avatar-container">
+      <image class="logo" src="/assets/icons/ima_logo.png" mode="aspectFit"></image>
+    </view>
+    <view class="user-info">
+      <!-- 根据登录状态显示不同内容 -->
+      <block wx:if="{{hasLogin}}">
+        <view class="user-name">{{userInfo.nickName}}</view>
+        <view class="phone-number">绑定手机：{{maskedPhoneNumber}}</view>
+      </block>
+      <block wx:else>
+        <view class="user-name">未登录</view>
+        <view class="login-hint">点击登录</view>
+      </block>
+    </view>
+    <view class="arrow">
+      <text>></text>
+    </view>
+  </view>
+  
+  <!-- 我的服务 -->
+  <view class="section">
+    <view class="section-title">我的服务</view>
+    <view class="grid-container">
+      <view class="grid-item" bindtap="navigateToVehicleManagement">
+        <image class="grid-icon" src="/assets/icons/vehicle_management.png" mode="aspectFit"></image>
+        <text class="grid-text">车辆管理</text>
+      </view>
+      <view class="grid-item" bindtap="contactCustomerService">
+        <image class="grid-icon" src="/assets/icons/customer_service.png" mode="aspectFit"></image>
+        <text class="grid-text">联系客服</text>
+      </view>
+      <view class="grid-item" bindtap="followOfficialAccount">
+        <image class="grid-icon" src="/assets/icons/wechat.png" mode="aspectFit"></image>
+        <text class="grid-text">关注公众号</text>
+      </view>
+      <view class="grid-item" bindtap="navigateToHelp">
+        <image class="grid-icon" src="/assets/icons/help.png" mode="aspectFit"></image>
+        <text class="grid-text">常见问题</text>
+      </view>
+      <view class="grid-item" bindtap="navigateToECard">
+        <image class="grid-icon" src="/assets/icons/ecard.png" mode="aspectFit"></image>
+        <text class="grid-text">电子三包卡</text>
+      </view>
+      <view class="grid-item" bindtap="updateSystem">
+        <image class="grid-icon" src="/assets/icons/update.png" mode="aspectFit"></image>
+        <text class="grid-text">更新系统</text>
+      </view>
+    </view>
+  </view>
+  
+
+  
+  <!-- 我的订单 -->
+  <view class="section">
+    <view class="section-title">我的订单</view>
+    <view class="grid-container">
+      <view class="grid-item" bindtap="navigateToShopOrders">
+        <image class="grid-icon" src="/assets/icons/shop_order.png" mode="aspectFit"></image>
+        <text class="grid-text">购物订单</text>
+      </view>
+      <view class="grid-item" bindtap="navigateToRepairOrders">
+        <image class="grid-icon" src="/assets/icons/repair_order.png" mode="aspectFit"></image>
+        <text class="grid-text">维修订单</text>
+      </view>
+      <view class="grid-item" bindtap="navigateToSmartService">
+        <image class="grid-icon" src="/assets/icons/smart_service.png" mode="aspectFit"></image>
+        <text class="grid-text">智能服务</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 根据绑定状态显示不同内容 -->
+  <block wx:if="{{!hasBindVehicle}}">
+    <!-- 绑定车辆提示区域 -->
+    <view class="bind-vehicle-section">
+      <view class="bind-vehicle-content">
+        <view class="bind-vehicle-text">
+          <text>提示：您暂未绑定车辆或未设置认证车辆，请点击下方按钮绑定，扫描任意二维码体验已设定的车辆管理</text>
+        </view>
+        <button class="bind-vehicle-btn" bindtap="bindVehicle">绑定车辆</button>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <!-- 当前车辆内容 -->
+    <view class="vehicle-section">
+      <view class="section-header">
+        <view class="section-title">当前车辆</view>
+        <view class="add-vehicle" bindtap="addVehicle">
+          <text class="add-icon">+</text>
+          <text>添加车辆</text>
+        </view>
+      </view>
+      
+      <view class="vehicle-card" bindtap="navigateToVehicleDetail">
+        <view class="vehicle-info">
+          <view class="vehicle-imei">{{vehicleImei}}</view>
+          <view class="vehicle-name">{{vehicleName}}</view>
+          <view class="service-tag" bindtap="navigateToSmartService">
+            <text>智能服务</text>
+          </view>
+          <view class="service-expiry">{{serviceExpiry}}</view>
+        </view>
+        <view class="vehicle-image">
+          <image src="/assets/icons/electric_scooter.png" mode="aspectFit"></image>
+        </view>
+        <view class="vehicle-arrow">
+          <text>></text>
+        </view>
+      </view>
+    </view>
+  </block>
+  
+  <!-- 登录弹窗 -->
+  <view class="login-modal-mask" wx:if="{{showLoginModal}}" bindtap="closeLoginModal"></view>
+  <view class="login-modal" wx:if="{{showLoginModal}}">
+    <view class="login-header">
+      <image class="login-logo" src="/assets/icons/ima_logo.png" mode="aspectFit"></image>
+      <view class="login-title">智行</view>
+      <view class="login-subtitle">请输入您的姓名和手机号进行授权登录</view>
+    </view>
+    
+    <view class="login-form">
+      <view class="login-input-box">
+        <input class="login-input" placeholder="请输入姓名" bindinput="inputNameChange" value="{{inputName}}"/>
+      </view>
+      
+      <view class="login-input-box">
+        <input class="login-input" placeholder="请输入手机号" bindinput="inputPhoneChange" value="{{inputPhone}}" type="number" maxlength="11"/>
+      </view>
+      
+      <view class="agree-terms">
+        <view class="checkbox {{agreeTerms ? 'checked' : ''}}" bindtap="checkboxChange"></view>
+        <view class="terms-text">
+          已阅读并同意
+          <text class="terms-link" catchtap="navigateToTerms" data-type="user">《用户协议》</text>
+          <text class="terms-link" catchtap="navigateToTerms" data-type="privacy">《隐私政策》</text>
+          <text class="terms-link" catchtap="navigateToTerms" data-type="nfc">《NFC卡用户协议》</text>
+        </view>
+      </view>
+      
+      <button class="login-btn" bindtap="submitLogin" disabled="{{isLoading}}">
+        <text wx:if="{{!isLoading}}">一键登录</text>
+        <text wx:else>发送中...</text>
+      </button>
+      
+      <view class="cancel-login" bindtap="closeLoginModal">暂不登录</view>
+    </view>
+  </view>
+
+  <!-- 验证码输入弹窗 -->
+  <view class="login-modal-mask" wx:if="{{showCodeModal}}" bindtap="closeCodeModal"></view>
+  <view class="login-modal" wx:if="{{showCodeModal}}">
+    <view class="login-header">
+      <image class="login-logo" src="/assets/icons/ima_logo.png" mode="aspectFit"></image>
+      <view class="login-title">验证码</view>
+      <view class="login-subtitle">请输入发送到 {{inputPhone}} 的验证码</view>
+    </view>
+    
+    <view class="login-form">
+      <view class="code-input-box">
+        <input class="code-input" placeholder="请输入6位验证码" bindinput="inputCodeChange" value="{{inputCode}}" type="number" maxlength="6"/>
+      </view>
+      
+      <view class="code-tips">
+        <text>验证码已发送，5分钟内有效</text>
+      </view>
+      
+      <button class="login-btn" bindtap="submitCode" disabled="{{isLoading}}">
+        <text wx:if="{{!isLoading}}">确认登录</text>
+        <text wx:else>验证中...</text>
+      </button>
+      
+      <view class="resend-code" bindtap="resendCode">
+        <text>重新发送验证码</text>
+      </view>
+      
+      <!-- 直接登录按钮 -->
+      <view class="direct-login" bindtap="directLogin">
+        <text>直接登录（跳过验证码）</text>
+      </view>
+      
+      <view class="cancel-login" bindtap="closeCodeModal">取消</view>
+    </view>
+  </view>
+</view>
+
+<!-- 用户信息页面 -->
+<view class="user-info-container" wx:if="{{showUserInfoPage}}">
+  <!-- 顶部导航 -->
+  <view class="nav-header">
+    <view class="back-btn" bindtap="backToProfile">
+      <view class="back-arrow">〈</view>
+    </view>
+    <view class="page-title">用户信息</view>
+    <view class="placeholder"></view>
+  </view>
+  
+  <!-- 用户头像区域 -->
+  <view class="user-avatar-section">
+    <view class="avatar-info-row">
+      <view class="avatar-text">用户头像</view>
+      <view class="logo-wrapper">
+        <image class="lima-logo" src="/assets/icons/ima_logo.png" mode="aspectFit"></image>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 用户信息列表 -->
+  <view class="info-list">
+    <view class="info-item">
+      <view class="info-label">用户姓名</view>
+      <view class="info-value left-align">{{userInfo.nickName}}</view>
+      <view class="item-arrow">></view>
+    </view>
+    
+    <view class="info-item">
+      <view class="info-label">绑定手机</view>
+      <view class="info-value left-align">{{maskedPhoneNumber}}</view>
+      <view class="item-arrow">></view>
+    </view>
+  </view>
+  
+  <!-- 其他功能列表 -->
+  <view class="info-list">
+    <view class="info-item" bindtap="navigateToAbout">
+      <view class="info-label">关于我们</view>
+      <view class="item-arrow">></view>
+    </view>
+    
+    <view class="info-item" bindtap="navigateToService">
+      <view class="info-label">服务协议</view>
+      <view class="item-arrow">></view>
+    </view>
+    
+    <view class="info-item" bindtap="navigateToAddress">
+      <view class="info-label">地址管理</view>
+      <view class="item-arrow">></view>
+    </view>
+    
+    <view class="info-item" bindtap="contactCustomerService">
+      <view class="info-label">联系客服</view>
+      <view class="item-arrow">></view>
+    </view>
+  </view>
+  
+  <!-- 调试按钮 -->
+  <view class="debug-btn-wrapper" style="margin: 20rpx 30rpx;">
+    <button class="debug-btn" bindtap="testDataBinding" style="background: #f0f0f0; color: #666; font-size: 24rpx;">调试数据</button>
+  </view>
+  
+  <!-- 退出登录按钮 -->
+  <view class="logout-btn-wrapper">
+    <button class="logout-btn" bindtap="logoutUser">退出登录</button>
+  </view>
+</view> 

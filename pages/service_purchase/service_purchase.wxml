@@ -1,0 +1,67 @@
+<view class="container">
+  <view class="header">
+    <view class="header-title">智能服务</view>
+    <view class="header-subtitle">选择服务套餐</view>
+  </view>
+  
+  <!-- 当前服务状态 -->
+  <view class="current-service">
+    <view class="service-status">
+      <view class="status-label">当前服务到期时间</view>
+      <view class="status-value">{{expiryDate}}</view>
+    </view>
+    <view class="service-desc">购买新套餐后，有效期将在原有基础上叠加</view>
+  </view>
+  
+  <!-- 套餐选择 -->
+  <view class="package-selection">
+    <view class="section-title">选择套餐</view>
+    
+    <view class="package-list">
+      <view class="package-item {{selectedPackage === 1 ? 'active' : ''}}" bindtap="selectPackage" data-id="1">
+        <view class="package-name">1个月</view>
+        <view class="package-price">¥19.9</view>
+        <view class="package-tag" wx:if="{{selectedPackage === 1}}">已选</view>
+      </view>
+      
+      <view class="package-item {{selectedPackage === 2 ? 'active' : ''}}" bindtap="selectPackage" data-id="2">
+        <view class="package-name">3个月</view>
+        <view class="package-price">¥49.9</view>
+        <view class="package-tag" wx:if="{{selectedPackage === 2}}">已选</view>
+      </view>
+      
+      <view class="package-item {{selectedPackage === 3 ? 'active' : ''}}" bindtap="selectPackage" data-id="3">
+        <view class="package-name">6个月</view>
+        <view class="package-price">¥89.9</view>
+        <view class="package-tag" wx:if="{{selectedPackage === 3}}">已选</view>
+      </view>
+      
+      <view class="package-item {{selectedPackage === 4 ? 'active' : ''}}" bindtap="selectPackage" data-id="4">
+        <view class="package-name">12个月</view>
+        <view class="package-price">¥159.9</view>
+        <view class="package-tag recommended" wx:if="{{selectedPackage !== 4}}">推荐</view>
+        <view class="package-tag" wx:if="{{selectedPackage === 4}}">已选</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 服务说明 -->
+  <view class="service-info">
+    <view class="section-title">服务说明</view>
+    <view class="info-content">
+      <view class="info-item">1. 智能服务包含远程控制、位置追踪、异常报警等功能</view>
+      <view class="info-item">2. 服务期内可享受免费软件升级</view>
+      <view class="info-item">3. 购买后立即生效，有效期自动叠加</view>
+      <view class="info-item">4. 服务一经购买，不支持退款</view>
+    </view>
+  </view>
+  
+  <!-- 支付按钮 -->
+  <view class="payment-section">
+    <view class="payment-info">
+      <view class="payment-label">应付金额</view>
+      <view class="payment-amount">¥{{packagePrice}}</view>
+    </view>
+    <button class="payment-button" bindtap="proceedToPayment">立即支付</button>
+  </view>
+</view> 

@@ -1,0 +1,18 @@
+<!--pages/nfc/nfc.wxml-->
+<view class="container">
+  <block wx:if="{{redirectFailed}}">
+    <!-- 如果重定向失败，显示一个界面让用户手动点击 -->
+    <view class="nfc-error">
+      <view class="error-icon">!</view>
+      <view class="error-title">NFC功能跳转失败</view>
+      <view class="error-message">您的设备可能不支持NFC功能，但您仍然可以查看和管理NFC卡片</view>
+      <button class="retry-button" bindtap="goToNFCManagement">点击继续</button>
+    </view>
+  </block>
+  <block wx:else>
+    <!-- 正在加载中的视图 -->
+    <view class="loading">
+      <view class="loading-text">正在进入NFC管理...</view>
+    </view>
+  </block>
+</view>

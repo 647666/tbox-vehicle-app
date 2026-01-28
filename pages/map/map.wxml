@@ -1,0 +1,124 @@
+<view class="container">
+  <!-- 地图容器 -->
+  <view class="map-container">
+    <map 
+      id="map" 
+      class="map" 
+      longitude="{{longitude}}" 
+      latitude="{{latitude}}" 
+      scale="{{scale}}" 
+      markers="{{markers}}" 
+      show-location="true" 
+      bindmarkertap="markerTap"
+      binderror="handleMapError"
+      bindload="handleMapLoad"
+      enable-zoom="true"
+      enable-scroll="true"
+      enable-rotate="false"
+      enable-overlooking="false"
+      bindregionchange="onMapRegionChange">
+    </map>
+    
+    <!-- 地图加载提示 -->
+    <view class="map-loading-tip" wx:if="{{mapLoading}}">
+      <view class="loading-spinner"></view>
+      <text>地图加载中...</text>
+    </view>
+    
+    <!-- 地图错误提示 -->
+    <view class="map-error-tip" wx:if="{{mapLoadError}}">
+      <text>地图加载失败</text>
+      <button class="retry-btn" bindtap="retryLoadMap">重新加载</button>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-container">
+      <image class="search-icon" src="/assets/icons/search.png" mode="aspectFit"></image>
+      <input 
+        class="search-input" 
+        placeholder="搜索位置..." 
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+      />
+    </view>
+  </view>
+
+  <!-- 预设位置切换按钮 -->
+  <view class="preset-locations" wx:if="{{currentPresetLocation}}">
+    <view class="preset-location-info">
+      <text class="preset-location-name">{{currentPresetLocation.name}}</text>
+      <text class="preset-location-address">{{currentPresetLocation.address}}</text>
+    </view>
+    <view class="preset-location-switch">
+      <button 
+        class="preset-btn {{currentPresetLocation.name === '武汉理工大学创新创业园' ? 'active' : ''}}"
+        data-location="武汉理工大学创新创业园"
+        bindtap="switchToPresetLocation">
+        创新创业园
+      </button>
+      <button 
+        class="preset-btn {{currentPresetLocation.name === '武汉理工大学马房山校区' ? 'active' : ''}}"
+        data-location="武汉理工大学马房山校区"
+        bindtap="switchToPresetLocation">
+        马房山校区
+      </button>
+      <button 
+        class="preset-btn {{currentPresetLocation.name === '武汉理工大学余家头校区' ? 'active' : ''}}"
+        data-location="武汉理工大学余家头校区"
+        bindtap="switchToPresetLocation">
+        余家头校区
+      </button>
+    </view>
+  </view>
+
+  <!-- 地图控制按钮 -->
+  <view class="map-controls">
+    <!-- 定位按钮 -->
+    <view class="location-btn" bindtap="moveToLocation">
+      <image src="/assets/icons/location.png" mode="aspectFit"></image>
+    </view>
+    
+    <!-- 缩放按钮 -->
+    <view class="zoom-btns">
+      <view class="zoom-btn" bindtap="zoomIn">
+        <text>+</text>
+      </view>
+      <view class="zoom-btn" bindtap="zoomOut">
+        <text>-</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 附近车辆列表 -->
+  <view class="nearby-vehicles" wx:if="{{nearbyVehicles.length > 0}}">
+    <view class="section-title">
+      <text>附近车辆</text>
+    </view>
+    <scroll-view class="vehicles-scroll" scroll-y="true">
+      <view 
+        class="vehicle-item" 
+        wx:for="{{nearbyVehicles}}" 
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="selectVehicle">
+        <view class="vehicle-info">
+          <view class="vehicle-name">{{item.name}}</view>
+          <view class="vehicle-details">
+            <view class="detail-item">
+              <image class="detail-icon" src="/assets/icons/battery.png" mode="aspectFit"></image>
+              <text>{{item.battery}}%</text>
+            </view>
+            <view class="detail-item">
+              <text>{{item.distance}}m</text>
+            </view>
+          </view>
+        </view>
+        <view class="vehicle-status {{item.status === 'available' ? 'available' : 'unavailable'}}">
+          {{item.status === 'available' ? '可用' : '不可用'}}
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view> 

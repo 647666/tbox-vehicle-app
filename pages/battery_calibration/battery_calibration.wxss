@@ -1,0 +1,105 @@
+.container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 头部区域 */
+.header {
+  background-color: #c20c0c;
+  padding: 60rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+}
+
+.voltage-display {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 10rpx;
+}
+
+.voltage-value {
+  font-size: 80rpx;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.voltage-unit {
+  font-size: 32rpx;
+  margin-left: 10rpx;
+  margin-bottom: 10rpx;
+}
+
+.voltage-title {
+  font-size: 28rpx;
+}
+
+/* 校准区域 */
+.calibration-section {
+  background-color: white;
+  margin-top: 20rpx;
+  padding: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 30rpx;
+}
+
+.slider-container {
+  padding: 0 15rpx;
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10rpx;
+  padding: 0 15rpx;
+}
+
+.min-label, .max-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 说明信息 */
+.info-section {
+  background-color: white;
+  margin-top: 20rpx;
+  padding: 30rpx;
+}
+
+.info-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.info-content {
+  color: #666;
+}
+
+.info-item {
+  font-size: 28rpx;
+  line-height: 1.6;
+  margin-bottom: 10rpx;
+}
+
+/* 保存按钮 */
+.button-container {
+  padding: 40rpx 30rpx;
+}
+
+.save-button {
+  width: 100%;
+  height: 90rpx;
+  background-color: #c20c0c;
+  color: white;
+  font-size: 32rpx;
+  border-radius: 45rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+} 

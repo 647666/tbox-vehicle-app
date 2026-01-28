@@ -1,0 +1,157 @@
+<view class="container">
+  <!-- 页面内容区域 -->
+  <view class="content-area">
+    <!-- 车辆基本信息 -->
+    <view class="info-section">
+      <view class="info-item" bindtap="navigateToVehicleName">
+        <view class="item-label">车辆名称</view>
+        <view class="item-value-container">
+          <view class="item-value">{{vehicleInfo.name || '智能电动车'}}</view>
+          <view class="item-arrow">></view>
+        </view>
+      </view>
+      
+      <view class="info-item" bindtap="copyIMEI">
+        <view class="item-label">设备IMEI</view>
+        <view class="item-value-container">
+          <view class="item-value">{{vehicleId}}</view>
+          <view class="copy-icon">复制</view>
+        </view>
+      </view>
+      
+      <view class="info-item" bindtap="navigateToUserManagement">
+        <view class="item-label">用户管理</view>
+        <view class="item-value-container">
+          <view class="item-value">{{userManagementText}}</view>
+          <view class="item-arrow">></view>
+        </view>
+      </view>
+      
+      <view class="info-item" bindtap="shareVehicle">
+        <view class="item-label">车辆共享</view>
+        <view class="item-value-container">
+          <view class="item-value">转发给好友，共享车辆</view>
+          <view class="item-arrow">></view>
+        </view>
+      </view>
+      
+      <view class="info-item" bindtap="navigateToNFCManagement">
+        <view class="item-label">NFC管理和生物识别</view>
+        <view class="item-value-container">
+          <view class="item-value">编辑</view>
+          <view class="item-arrow">></view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 车辆状态信息 -->
+    <view class="info-section">
+      <view class="info-item" bindtap="navigateToMileageRecord">
+        <view class="item-label">累计里程</view>
+        <view class="item-sub-label">点击查看骑行记录</view>
+        <view class="item-value-container">
+          <view class="item-value">{{vehicleInfo.mileage || 0}}km</view>
+          <view class="item-arrow">></view>
+        </view>
+      </view>
+      
+             <view class="info-item" bindtap="navigateToBatteryManagement">
+         <view class="item-label">剩余电量</view>
+         <view class="item-sub-label">实时电池电量百分比</view>
+         <view class="item-value-container">
+           <view class="item-value">{{batteryInfo.level || 0}}%</view>
+           <view class="item-arrow">></view>
+         </view>
+       </view>
+       
+               <view class="info-item" bindtap="navigateToBatteryManagement" wx:if="{{batteryInfo.voltage !== undefined}}">
+          <view class="item-label">电池电压</view>
+          <view class="item-sub-label">实时电池电压信息</view>
+          <view class="item-value-container">
+            <view class="item-value">{{batteryInfo.voltage}}V</view>
+            <view class="item-arrow">></view>
+          </view>
+        </view>
+        
+                <view class="info-item" bindtap="navigateToBatteryManagement">
+          <view class="item-label">电池温度</view>
+          <view class="item-sub-label">实时电池温度信息</view>
+          <view class="item-value-container">
+            <view class="item-value">{{batteryInfo.temperature || 0}}°C</view>
+            <view class="item-arrow">></view>
+          </view>
+        </view>
+      
+      <view class="info-item" bindtap="navigateToBatteryManagement">
+        <view class="item-label">电池状态</view>
+        <view class="item-sub-label">电池健康状态</view>
+        <view class="item-value-container">
+          <view class="item-value status-{{batteryInfo.status || 'unknown'}}">
+            {{batteryInfo.status === 'excellent' ? '优秀' : 
+              batteryInfo.status === 'good' ? '良好' : 
+              batteryInfo.status === 'normal' ? '正常' : 
+              batteryInfo.status === 'low' ? '偏低' : 
+              batteryInfo.status === 'critical' ? '危险' : '未知'}}
+          </view>
+          <view class="item-arrow">></view>
+        </view>
+      </view>
+      
+      <view class="info-item" bindtap="navigateToAutoLock">
+        <view class="item-label">自动锁车</view>
+        <view class="item-sub-label">开启后，当后轮不转时，会在几分后自动锁车</view>
+        <view class="item-value-container">
+          <view class="item-value">5分钟</view>
+          <view class="item-arrow">></view>
+        </view>
+      </view>
+      
+      <view class="info-item" bindtap="navigateToVoiceControl">
+        <view class="item-label">声音控制</view>
+        <view class="item-sub-label">开启或关闭车辆声音</view>
+        <view class="item-value-container">
+          <view class="item-arrow">></view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 安全设置 -->
+    <view class="info-section">
+      <view class="info-item">
+        <view class="item-label">微信公众号推送报警</view>
+        <view class="item-value-container">
+          <switch checked="{{wechatNotificationEnabled}}" bindchange="toggleWechatNotification" color="#c20c0c" />
+        </view>
+      </view>
+      
+      <view class="info-item">
+        <view class="item-label">紧急防盗锁车</view>
+        <view class="item-sub-label">开启后，钥匙、小程序、NFC卡均不能控制车辆</view>
+        <view class="item-value-container">
+          <switch checked="{{emergencyLockEnabled}}" bindchange="toggleEmergencyLock" color="#c20c0c" />
+        </view>
+      </view>
+    </view>
+    
+    <!-- 智能服务 -->
+    <view class="info-section">
+      <view class="info-item">
+        <view class="item-label">智能服务</view>
+        <view class="item-value-container">
+          <view class="item-value service-expiry">{{serviceExpiryDate}}到期</view>
+          <view class="buy-button" bindtap="buyService">购买</view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 删除车辆 -->
+    <view class="info-section">
+      <view class="info-item delete-item" bindtap="deleteVehicle">
+        <view class="item-label delete-label">删除车辆</view>
+        <view class="item-value-container">
+          <view class="item-arrow">></view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view> 

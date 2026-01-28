@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="header">
+    <view class="total-mileage">
+      <view class="mileage-value">{{totalMileage}}</view>
+      <view class="mileage-unit">km</view>
+    </view>
+    <view class="mileage-title">累计里程</view>
+  </view>
+  
+  <!-- 骑行记录列表 -->
+  <view class="record-list">
+    <view class="record-title">骑行记录</view>
+    
+    <view class="record-item" wx:for="{{recordList}}" wx:key="id" bindtap="viewRecordDetail" data-id="{{item.id}}">
+      <view class="record-date">{{item.date}}</view>
+      <view class="record-info">
+        <view class="record-time">{{item.startTime}} - {{item.endTime}}</view>
+        <view class="record-distance">{{item.distance}}km</view>
+      </view>
+      <view class="record-arrow">></view>
+    </view>
+    
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMoreRecords}}" bindtap="loadMoreRecords">
+      <view class="load-more-text">加载更多</view>
+    </view>
+    
+    <!-- 没有更多记录 -->
+    <view class="no-more" wx:if="{{!hasMoreRecords && recordList.length > 0}}">
+      <view class="no-more-text">没有更多记录了</view>
+    </view>
+    <!-- 暂无记录 -->
+    <view class="empty-records" wx:if="{{recordList.length === 0}}">
+      <image class="empty-icon" src="/assets/icons/empty.png" mode="aspectFit"></image>
+      <view class="empty-text">暂无骑行记录</view>
+    </view>
+  </view>
+</view> 

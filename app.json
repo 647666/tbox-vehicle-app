@@ -1,0 +1,86 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/map/map",
+    "pages/nfc/nfc",
+    "pages/nfc/nfc_management",
+    "pages/config/config",
+    "pages/profile/profile",
+    "pages/shop/shop",
+    "pages/repair/repair",
+    "pages/vehicle_info/vehicle_info",
+    "pages/vehicle_name/vehicle_name",
+    "pages/user_management/user_management",
+    "pages/mileage_record/mileage_record",
+    "pages/battery_calibration/battery_calibration",
+    "pages/auto_lock/auto_lock",
+    "pages/voice_control/voice_control",
+    "pages/service_purchase/service_purchase",
+    "pages/shared_vehicle/shared_vehicle",
+    "pages/repair_form/repair_form",
+    "pages/price_list/price_list",
+    "pages/faq/faq",
+    "pages/order_list/order_list",
+    "pages/settings/settings",
+    "pages/wallet/wallet",
+    "pages/balance/balance",
+    "pages/deposit/deposit",
+    "pages/coupon/coupon",
+    "pages/vehicle_management/vehicle_management",
+    "pages/invite/invite",
+    "pages/about/about",
+    "pages/location_detail/location_detail",
+    "pages/vehicle_location/vehicle_location"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "共享电动车",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#c20c0c",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "AI智能车",
+        "iconPath": "/assets/icons/ai_vehicle.png",
+        "selectedIconPath": "/assets/icons/ai_vehicle_active.png"
+      },
+      {
+        "pagePath": "pages/shop/shop",
+        "text": "官方商城",
+        "iconPath": "/assets/icons/shop.png",
+        "selectedIconPath": "/assets/icons/shop_active.png"
+      },
+      {
+        "pagePath": "pages/repair/repair",
+        "text": "上门维修",
+        "iconPath": "/assets/icons/repair.png",
+        "selectedIconPath": "/assets/icons/repair_active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "/assets/icons/profile.png",
+        "selectedIconPath": "/assets/icons/profile_active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于小程序位置接口的效果展示"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation"
+  ]
+}

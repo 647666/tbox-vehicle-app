@@ -1,0 +1,130 @@
+<!-- battery_management.wxml -->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="header">
+    <text class="title">电池管理</text>
+    <view class="status-indicator">
+      <view class="status-dot {{isConnected ? 'connected' : 'disconnected'}}"></view>
+      <text class="status-text">{{isConnected ? '已连接' : '未连接'}}</text>
+    </view>
+  </view>
+
+  <!-- 剩余电量部分 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">剩余电量</text>
+      <text class="percentage">{{batteryData.level}}%</text>
+    </view>
+    <text class="section-desc">该值为参考值，可结合自身情况判断可骑行剩余里程</text>
+    
+    <!-- 电池电量显示 -->
+    <view class="battery-display">
+      <view class="battery-icon">
+        <view class="battery-body">
+          <view class="battery-level" style="width: {{batteryData.level}}%"></view>
+        </view>
+        <view class="battery-terminal"></view>
+      </view>
+      <view class="battery-info">
+        <text class="battery-status {{batteryData.status}}">{{batteryData.status === 'excellent' ? '优秀' : batteryData.status === 'good' ? '良好' : batteryData.status === 'normal' ? '正常' : batteryData.status === 'low' ? '偏低' : batteryData.status === 'critical' ? '危险' : '未知'}}</text>
+        <text class="battery-voltage">电压: {{batteryData.voltage + calibrationData.voltageOffset}}V</text>
+        <text class="battery-current">电流: {{batteryData.current}}A</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 实时数据部分 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">实时数据</text>
+      <text class="update-time">{{lastUpdateTime}}</text>
+    </view>
+    
+    <view class="data-grid">
+      <view class="data-item">
+        <text class="data-label">设备温度</text>
+        <text class="data-value">{{batteryData.temperature + calibrationData.temperatureOffset}}°C</text>
+      </view>
+      <view class="data-item">
+        <text class="data-label">当前速度</text>
+        <text class="data-value">{{batteryData.speed}} km/h</text>
+      </view>
+      <view class="data-item">
+        <text class="data-label">电池状态</text>
+        <text class="data-value status-{{batteryData.status}}">{{batteryData.status === 'excellent' ? '优秀' : batteryData.status === 'good' ? '良好' : batteryData.status === 'normal' ? '正常' : batteryData.status === 'low' ? '偏低' : batteryData.status === 'critical' ? '危险' : '未知'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计信息部分 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">统计信息</text>
+    </view>
+    
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-label">平均电量</text>
+        <text class="stat-value">{{stats.avgBatteryLevel.toFixed(1)}}%</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">最高温度</text>
+        <text class="stat-value">{{stats.maxTemperature.toFixed(1)}}°C</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">平均速度</text>
+        <text class="stat-value">{{stats.avgSpeed.toFixed(1)}} km/h</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">总里程</text>
+        <text class="stat-value">{{stats.totalDistance.toFixed(2)}} km</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 电池电压校准部分 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">电池电压校准</text>
+      <text class="calibration-status {{calibrationData.isCalibrated ? 'calibrated' : 'not-calibrated'}}">{{calibrationData.isCalibrated ? '已校准' : '未校准'}}</text>
+    </view>
+    <text class="section-desc">如剩余电量准确度低，可手动调节提高准确度</text>
+    
+    <view class="calibration-controls">
+      <view class="calibration-item">
+        <text class="calibration-label">电压校准</text>
+        <text class="calibration-value">{{calibrationData.voltageOffset}}V</text>
+        <button class="calibration-btn" bindtap="calibrateVoltage">校准</button>
+      </view>
+      <view class="calibration-item">
+        <text class="calibration-label">温度校准</text>
+        <text class="calibration-value">{{calibrationData.temperatureOffset}}°C</text>
+        <button class="calibration-btn" bindtap="calibrateTemperature">校准</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-bar">
+    <button class="action-btn refresh" bindtap="refreshData">
+      <text class="btn-text">刷新数据</text>
+    </button>
+    <button class="action-btn real-time {{realTimeTracking ? 'active' : ''}}" bindtap="toggleRealTimeTracking">
+      <text class="btn-text">{{realTimeTracking ? '停止跟踪' : '实时跟踪'}}</text>
+    </button>
+  </view>
+
+
+
+  <!-- 历史数据图表（可选） -->
+  <view class="section" wx:if="{{historyData.battery.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">历史趋势</text>
+    </view>
+    
+    <view class="history-summary">
+      <text class="history-text">最近记录: {{historyData.battery.length}} 条</text>
+      <text class="history-text">时间范围: 最近24小时</text>
+    </view>
+  </view>
+</view>

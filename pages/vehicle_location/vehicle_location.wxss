@@ -1,0 +1,255 @@
+/* vehicle_location.wxss */
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f5f5;
+  position: relative;
+}
+
+/* 顶部导航栏 */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 30rpx;
+  background-color: #ffffff;
+  border-bottom: 1rpx solid #e5e5e5;
+  position: relative;
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.back-text {
+  font-size: 48rpx;
+  color: #333333;
+  font-weight: bold;
+}
+
+.nav-title {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: #333333;
+  flex: 1;
+  text-align: center;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.location-indicator {
+  width: 12rpx;
+  height: 12rpx;
+  background-color: #007aff;
+  border-radius: 50%;
+}
+
+.target-text {
+  font-size: 32rpx;
+}
+
+/* 地图容器 - 固定高度，不会影响底部按钮 */
+.map-container {
+  flex: 1;
+  position: relative;
+  background-color: #e3f2fd;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+}
+
+/* 底部操作按钮 - 固定在底部，不会被地图影响 */
+.action-bar {
+  display: flex;
+  padding: 20rpx 30rpx;
+  background-color: #ffffff;
+  border-top: 1rpx solid #e5e5e5;
+  gap: 20rpx;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 100;
+}
+
+.action-button {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.action-button.my-location {
+  background: linear-gradient(135deg, #4caf50, #66bb6a);
+  color: #ffffff;
+}
+
+.action-button.vehicle-location {
+  background-color: #007aff;
+  color: #ffffff;
+}
+
+.action-button.refresh {
+  background: linear-gradient(135deg, #2196f3, #42a5f5);
+  color: #ffffff;
+}
+
+.action-button.real-time {
+  background: linear-gradient(135deg, #9c27b0, #ba68c8);
+  color: #ffffff;
+}
+
+.action-button.real-time.active {
+  background: linear-gradient(135deg, #f44336, #ef5350);
+  color: #ffffff;
+}
+
+.action-button.accuracy-info {
+  background: linear-gradient(135deg, #ff9800, #ffb74d);
+  color: #ffffff;
+}
+
+.action-button:active {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+.button-text {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* InfluxDB状态指示器 */
+.status-indicator {
+  position: absolute;
+  top: 100rpx;
+  right: 20rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 10rpx;
+  padding: 15rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.status-item:last-child {
+  margin-bottom: 0;
+}
+
+.status-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  margin-right: 10rpx;
+}
+
+.status-dot.connected {
+  background-color: #4caf50;
+}
+
+.status-dot.disconnected {
+  background-color: #f44336;
+}
+
+.status-dot.tracking {
+  background-color: #2196f3;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.status-text {
+  font-size: 24rpx;
+  color: #333333;
+}
+
+/* 轨迹控制按钮 */
+.tracking-controls {
+  position: absolute;
+  bottom: 120rpx;
+  left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  z-index: 1000;
+}
+
+.control-button {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20rpx;
+  padding: 15rpx 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  min-width: 120rpx;
+  text-align: center;
+}
+
+.control-text {
+  font-size: 24rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .nav-bar {
+    padding: 15rpx 20rpx;
+  }
+  
+  .nav-title {
+    font-size: 32rpx;
+  }
+  
+  .action-bar {
+    padding: 15rpx 20rpx;
+  }
+  
+  .action-button {
+    height: 70rpx;
+    font-size: 26rpx;
+  }
+  
+  .location-info-card {
+    margin: 15rpx;
+    padding: 25rpx;
+  }
+  
+  .info-title {
+    font-size: 30rpx;
+  }
+  
+  .location-name {
+    font-size: 26rpx;
+  }
+  
+  .location-coords,
+  .location-status {
+    font-size: 22rpx;
+  }
+} 

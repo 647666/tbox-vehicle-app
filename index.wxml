@@ -1,0 +1,5 @@
+<!-- power.png滑动组件，假设有以下结构 -->
+<slider bindchange="onPowerSlideSuccess" />
+
+<!-- 坐垫按钮 -->
+<button bindtap="onSeatHeaterClick">开启坐垫</button> 

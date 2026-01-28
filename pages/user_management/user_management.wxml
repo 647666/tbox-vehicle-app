@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="header">
+    <view class="title">用户管理</view>
+    <view class="subtitle">已添加 {{userList.length}} 个用户</view>
+  </view>
+  
+  <!-- 用户列表 -->
+  <view class="user-list">
+    <view class="user-item" wx:for="{{userList}}" wx:key="id">
+      <view class="user-avatar">
+        <image src="{{item.avatarUrl}}" mode="aspectFill"></image>
+      </view>
+      <view class="user-info">
+        <view class="user-name">{{item.name}}</view>
+        <view class="user-role">{{item.isOwner ? '车主' : '普通用户'}}</view>
+      </view>
+      <view class="user-actions">
+        <view class="action-button delete" bindtap="deleteUser" data-id="{{item.id}}" wx:if="{{!item.isOwner}}">删除</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 添加用户按钮 -->
+  <view class="add-user-container">
+    <button class="add-user-button" bindtap="showAddUserModal">
+      <text class="add-icon">+</text>
+      <text>添加用户</text>
+    </button>
+  </view>
+  
+  <!-- 添加用户说明 -->
+  <view class="tips">
+    <view class="tip-title">添加用户说明：</view>
+    <view class="tip-item">1. 最多可添加5个用户</view>
+    <view class="tip-item">2. 添加的用户可以使用小程序控制车辆</view>
+    <view class="tip-item">3. 车主可以管理所有用户</view>
+  </view>
+</view> 

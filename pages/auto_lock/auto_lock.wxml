@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="header">
+    <view class="time-display">
+      <view class="time-value">{{autoLockTime}}</view>
+      <view class="time-unit">分钟</view>
+    </view>
+    <view class="time-title">自动锁车时间</view>
+  </view>
+  
+  <!-- 时间选择 -->
+  <view class="time-selection">
+    <view class="section-title">选择时间</view>
+    <view class="time-options">
+      <view class="time-option {{autoLockTime === 1 ? 'active' : ''}}" bindtap="selectTime" data-time="1">
+        <view class="option-value">1分钟</view>
+      </view>
+      <view class="time-option {{autoLockTime === 3 ? 'active' : ''}}" bindtap="selectTime" data-time="3">
+        <view class="option-value">3分钟</view>
+      </view>
+      <view class="time-option {{autoLockTime === 5 ? 'active' : ''}}" bindtap="selectTime" data-time="5">
+        <view class="option-value">5分钟</view>
+      </view>
+      <view class="time-option {{autoLockTime === 10 ? 'active' : ''}}" bindtap="selectTime" data-time="10">
+        <view class="option-value">10分钟</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 说明信息 -->
+  <view class="info-section">
+    <view class="info-title">功能说明</view>
+    <view class="info-content">
+      <view class="info-item">1. 自动锁车功能开启后，当车辆停止行驶时，系统会在设定的时间后自动锁车</view>
+      <view class="info-item">2. 此功能可以防止忘记锁车导致的安全隐患</view>
+      <view class="info-item">3. 建议选择合适的时间，过短可能导致频繁锁车，过长则降低安全性</view>
+    </view>
+  </view>
+  
+  <!-- 保存按钮 -->
+  <view class="button-container">
+    <button class="save-button" bindtap="saveAutoLockTime">保存设置</button>
+  </view>
+</view> 

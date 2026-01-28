@@ -1,0 +1,63 @@
+<!--pages/price_list/price_list.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="header-title">服务价目表</view>
+    <view class="header-subtitle">为您的爱车提供专业的维修保养服务</view>
+  </view>
+  
+  <view class="content">
+    <!-- 价目表分类 -->
+    <view class="category-tabs">
+      <view class="tab {{currentTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0">常规保养</view>
+      <view class="tab {{currentTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-index="1">故障维修</view>
+      <view class="tab {{currentTab === 2 ? 'active' : ''}}" bindtap="switchTab" data-index="2">配件更换</view>
+    </view>
+    
+    <!-- 价目表内容 -->
+    <view class="price-list" wx:if="{{currentTab === 0}}">
+      <view class="price-item" wx:for="{{maintenanceItems}}" wx:key="id">
+        <view class="item-info">
+          <view class="item-name">{{item.name}}</view>
+          <view class="item-desc">{{item.desc}}</view>
+        </view>
+        <view class="item-price">¥{{item.price}}</view>
+      </view>
+    </view>
+    
+    <view class="price-list" wx:if="{{currentTab === 1}}">
+      <view class="price-item" wx:for="{{repairItems}}" wx:key="id">
+        <view class="item-info">
+          <view class="item-name">{{item.name}}</view>
+          <view class="item-desc">{{item.desc}}</view>
+        </view>
+        <view class="item-price">¥{{item.price}}</view>
+      </view>
+    </view>
+    
+    <view class="price-list" wx:if="{{currentTab === 2}}">
+      <view class="price-item" wx:for="{{partsItems}}" wx:key="id">
+        <view class="item-info">
+          <view class="item-name">{{item.name}}</view>
+          <view class="item-desc">{{item.desc}}</view>
+        </view>
+        <view class="item-price">¥{{item.price}}</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 说明信息 -->
+  <view class="notes">
+    <view class="notes-title">温馨提示</view>
+    <view class="notes-content">
+      <view class="note-item">1. 价格仅供参考，具体以上门检测后的报价为准</view>
+      <view class="note-item">2. 特殊情况可能收取额外的服务费</view>
+      <view class="note-item">3. 配件价格不含安装费用</view>
+      <view class="note-item">4. 工作时间：8:00-20:00</view>
+    </view>
+  </view>
+  
+  <!-- 报修按钮 -->
+  <view class="repair-btn-container">
+    <button class="repair-btn" bindtap="navigateToRepair">立即报修</button>
+  </view>
+</view>

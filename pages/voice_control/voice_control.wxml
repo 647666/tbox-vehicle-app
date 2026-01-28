@@ -1,0 +1,72 @@
+<view class="container">
+  <view class="header">
+    <view class="header-title">声音控制</view>
+    <view class="header-subtitle">开启或关闭车辆声音</view>
+  </view>
+  
+  <!-- 声音设置列表 -->
+  <view class="sound-settings">
+    <view class="setting-item">
+      <view class="setting-info">
+        <view class="setting-title">启动声音</view>
+        <view class="setting-desc">车辆启动时的提示音</view>
+      </view>
+      <switch checked="{{startupSound}}" bindchange="toggleStartupSound" color="#c20c0c" />
+    </view>
+    
+    <view class="setting-item">
+      <view class="setting-info">
+        <view class="setting-title">锁车声音</view>
+        <view class="setting-desc">车辆锁定时的提示音</view>
+      </view>
+      <switch checked="{{lockSound}}" bindchange="toggleLockSound" color="#c20c0c" />
+    </view>
+    
+    <view class="setting-item">
+      <view class="setting-info">
+        <view class="setting-title">警报声音</view>
+        <view class="setting-desc">车辆遇到异常情况时的警报声</view>
+      </view>
+      <switch checked="{{alarmSound}}" bindchange="toggleAlarmSound" color="#c20c0c" />
+    </view>
+    
+    <view class="setting-item">
+      <view class="setting-info">
+        <view class="setting-title">寻车声音</view>
+        <view class="setting-desc">使用寻车功能时的提示音</view>
+      </view>
+      <switch checked="{{findSound}}" bindchange="toggleFindSound" color="#c20c0c" />
+    </view>
+  </view>
+  
+  <!-- 音量调节 -->
+  <view class="volume-section">
+    <view class="section-title">音量调节</view>
+    <view class="volume-slider">
+      <image class="volume-icon low" src="/assets/icons/volume-low.png" mode="aspectFit"></image>
+      <slider 
+        min="0" 
+        max="100" 
+        step="1" 
+        value="{{volume}}" 
+        activeColor="#c20c0c" 
+        backgroundColor="#e9e9e9" 
+        block-size="28" 
+        block-color="#c20c0c"
+        show-value="{{false}}"
+        bindchange="onVolumeChange"
+      />
+      <image class="volume-icon high" src="/assets/icons/volume-high.png" mode="aspectFit"></image>
+    </view>
+    <view class="volume-value">{{volume}}%</view>
+  </view>
+  
+  <!-- 说明信息 -->
+  <view class="info-section">
+    <view class="info-title">提示</view>
+    <view class="info-content">
+      <view class="info-item">· 警报声音不建议关闭，关闭后可能影响安全</view>
+      <view class="info-item">· 声音设置会立即生效</view>
+    </view>
+  </view>
+</view> 

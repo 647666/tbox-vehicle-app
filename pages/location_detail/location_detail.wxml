@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="location-name">{{name}}</view>
+  <map
+    class="location-map"
+    latitude="{{latitude}}"
+    longitude="{{longitude}}"
+    markers="{{markers}}"
+    scale="16"
+    show-compass="true"
+    enable-rotate="true"
+    enable-overlooking="true"
+    style="width: 100%; height: 600rpx;"
+  ></map>
+  <view class="location-info">
+    <view class="coordinate-info">
+      <text>经度：{{longitude}}</text>
+      <text>纬度：{{latitude}}</text>
+    </view>
+  </view>
+</view> 

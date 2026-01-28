@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="input-section">
+    <view class="label">车辆名称</view>
+    <input 
+      class="name-input" 
+      type="text" 
+      placeholder="请输入车辆名称" 
+      value="{{inputName}}"
+      bindinput="onNameInput"
+      maxlength="20"
+    />
+  </view>
+  
+  <view class="button-group">
+    <button class="cancel-btn" bindtap="onCancel">取消</button>
+    <button class="save-btn" bindtap="onSave">保存</button>
+  </view>
+</view> 

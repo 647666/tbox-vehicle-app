@@ -1,0 +1,34 @@
+.container {
+  padding: 20rpx;
+}
+
+.location-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  padding: 20rpx;
+  background: #fff;
+  border-radius: 10rpx;
+}
+
+.location-map {
+  width: 100%;
+  height: 600rpx;
+  margin-bottom: 20rpx;
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.location-info {
+  background: #fff;
+  padding: 20rpx;
+  border-radius: 10rpx;
+}
+
+.coordinate-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  font-size: 28rpx;
+  color: #666;
+} 

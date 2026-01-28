@@ -1,0 +1,516 @@
+/**index.wxss**/
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.scrollarea {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+.userinfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #aaa;
+  width: 80%;
+}
+
+.userinfo-avatar {
+  overflow: hidden;
+  width: 128rpx;
+  height: 128rpx;
+  margin: 20rpx;
+  border-radius: 50%;
+}
+
+.usermotto {
+  margin-top: 200px;
+}
+
+.avatar-wrapper {
+  padding: 0;
+  width: 56px !important;
+  border-radius: 8px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.avatar {
+  display: block;
+  width: 56px;
+  height: 56px;
+}
+
+.nickname-wrapper {
+  display: flex;
+  width: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+  border-top: .5px solid rgba(0, 0, 0, 0.1);
+  border-bottom: .5px solid rgba(0, 0, 0, 0.1);
+  color: black;
+}
+
+.nickname-label {
+  width: 105px;
+}
+
+.nickname-input {
+  flex: 1;
+}
+
+/* 整体容器 */
+.container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 顶部导航栏 */
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background-color: #fff;
+  position: relative;
+  z-index: 10;
+}
+
+.vehicle-id {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+
+/* 状态标签 */
+.status-tags {
+  position: absolute;
+  top: 120rpx;
+  left: 30rpx;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.status-tag {
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  color: white;
+}
+
+.online {
+  background-color: #4a90e2;
+}
+
+.locked {
+  background-color: #00c292;
+}
+
+/* 地图容器 */
+.map-container {
+  width: 100%;
+  height: 600rpx;
+  position: relative;
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+}
+
+/* 地图容器样式优化 */
+.map-container {
+  position: relative;
+  cursor: pointer;
+}
+
+.map-container:active {
+  opacity: 0.8;
+}
+
+/* 电量显示 */
+.battery-container {
+  position: absolute;
+  right: 30rpx;
+  background-color: white;
+  border-radius: 30rpx;
+  padding: 15rpx 30rpx;
+  display: flex;
+  align-items: center;
+  z-index: 10;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.battery-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.battery-icon image {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.battery-percentage {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #00c292;
+}
+
+/* 客服联系 */
+.customer-service {
+  position: absolute;
+  top: 200rpx;
+  right: 30rpx;
+  background-color: white;
+  border-radius: 30rpx;
+  padding: 15rpx 20rpx;
+  display: flex;
+  align-items: center;
+  z-index: 10;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.service-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 10rpx;
+}
+
+.service-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 24rpx;
+}
+
+/* 更新时间信息 */
+.update-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0;
+  background-color: #f5f5f5;
+}
+
+.refresh-icon {
+  width: 30rpx;
+  height: 30rpx;
+  margin-right: 10rpx;
+}
+
+.update-text {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 功能按钮区域 */
+.function-area {
+  display: flex;
+  padding: 30rpx;
+  background: linear-gradient(135deg, #e6e0f0, #ffffff);
+}
+
+.left-functions {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-gap: 15rpx;
+  border-radius: 45rpx;
+  background: linear-gradient(135deg, #ffffff, #e6e0f0);
+  padding: 15rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  height: 240rpx;
+}
+
+.function-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ffffff, #efe8f7);
+  border-radius: 20rpx;
+}
+
+.function-icon {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 50%;
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10rpx;
+}
+
+.function-icon image {
+  width: 70rpx;
+  height: 70rpx;
+}
+
+.function-text {
+  font-size: 24rpx;
+  color: #333;
+}
+
+.right-functions {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  border-radius: 45rpx;
+  background: linear-gradient(135deg, #ffffff, #e0f0fa);
+  padding: 10rpx;
+  height: 240rpx;
+}
+
+.start-button {
+  flex: 1;
+  background-color: white;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20rpx;
+  padding: 0 30rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.start-button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 120rpx;
+  border-top-right-radius: 20rpx;
+  border-bottom-right-radius: 20rpx;
+}
+
+.power-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  margin-left: 20rpx;
+}
+
+.power-icon image {
+  width: 80rpx;
+  height: 80rpx;
+}
+
+.start-text {
+  font-size: 32rpx;
+  color: #333;
+  z-index: 1;
+}
+
+.seat-button {
+  flex: 1;
+  background-color: white;
+  border-radius: 45rpx;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.seat-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.seat-icon image {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.seat-text {
+  font-size: 32rpx;
+  color: #333;
+}
+
+/* 车辆位置信息 */
+.location-card {
+  margin: 0 30rpx 30rpx;
+  background: linear-gradient(135deg, #e6e0f0, #ffffff);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  position: relative;
+}
+
+.location-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.location-address {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+
+.location-detail {
+  font-size: 28rpx;
+  color: #999;
+  display: flex;
+  align-items: center;
+}
+
+.arrow {
+  margin-left: 10rpx;
+}
+
+.location-thumbnail {
+  position: absolute;
+  right: 30rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 160rpx;
+  height: 120rpx;
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.location-thumbnail image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 滑动启动按钮 */
+.slide-start-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #ffffff, #e8f4fa);
+  border-radius: 100rpx;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 10rpx;
+}
+
+.slide-button {
+  position: absolute;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+}
+
+.power-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.slide-text {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.sliding .slide-text {
+  opacity: 0.5;
+}
+
+.unlock-success-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+.popup-content {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 60rpx 80rpx;
+  font-size: 36rpx;
+  color: #00c292;
+  font-weight: bold;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.15);
+}
+
+/* 关锁按钮 */
+.lock-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ffffff, #e8f4fa);
+  border-radius: 100rpx;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 10rpx;
+  transition: all 0.3s ease;
+}
+
+.lock-button:active {
+  transform: scale(0.95);
+  background: linear-gradient(135deg, #f0f0f0, #d8e8f0);
+}
+
+.lock-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background-color: #ff6b6b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(255, 107, 107, 0.3);
+}
+
+.lock-icon image {
+  width: 95rpx;
+  height: 95rpx;
+}
+
+.lock-text {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: bold;
+}

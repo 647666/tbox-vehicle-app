@@ -1,0 +1,75 @@
+<!--pages/test/websocket_test.wxml-->
+<view class="container">
+    <view class="header">
+        <text class="title">WebSocket测试工具</text>
+        <text class="subtitle">车辆ID: {{vehicleId}}</text>
+    </view>
+
+    <!-- 连接状态 -->
+    <view class="status-section">
+        <view class="status-item">
+            <text class="status-label">连接状态:</text>
+            <text class="status-value {{isConnected ? 'connected' : 'disconnected'}}">
+                {{isConnected ? '已连接' : '未连接'}}
+            </text>
+        </view>
+        <view class="status-item">
+            <text class="status-label">消息数量:</text>
+            <text class="status-value">{{messageCount}}</text>
+        </view>
+    </view>
+
+    <!-- 控制按钮 -->
+    <view class="control-section">
+        <view class="button-group">
+            <button class="btn btn-primary" bindtap="connectWebSocket" disabled="{{isConnected}}">
+                🔌 连接WebSocket
+            </button>
+            <button class="btn btn-danger" bindtap="disconnectWebSocket" disabled="{{!isConnected}}">
+                🔌 断开WebSocket
+            </button>
+        </view>
+
+        <view class="button-group">
+            <button class="btn btn-success" bindtap="sendUnlockCommand" disabled="{{!isConnected}}">
+                🔓 发送开锁命令
+            </button>
+            <button class="btn btn-warning" bindtap="sendLockCommand" disabled="{{!isConnected}}">
+                🔒 发送关锁命令
+            </button>
+        </view>
+
+        <view class="button-group">
+            <button class="btn btn-info" bindtap="manualSubscribe" disabled="{{!isConnected}}">
+                📋 手动订阅
+            </button>
+            <button class="btn btn-secondary" bindtap="clearMessages">
+                🧹 清空消息
+            </button>
+        </view>
+    </view>
+
+    <!-- 消息列表 -->
+    <view class="messages-section">
+        <view class="section-header">
+            <text class="section-title">消息日志 ({{messageCount}})</text>
+        </view>
+        
+        <scroll-view class="messages-list" scroll-y="true" scroll-top="0">
+            <view wx:if="{{messages.length === 0}}" class="empty-message">
+                <text>暂无消息</text>
+            </view>
+            
+            <view wx:for="{{messages}}" wx:key="id" class="message-item">
+                <view class="message-header">
+                    <text class="message-type">{{item.type}}</text>
+                    <text class="message-time">{{item.timestamp}}</text>
+                </view>
+                <view class="message-content">
+                    <text wx:if="{{typeof item.content === 'string'}}">{{item.content}}</text>
+                    <text wx:else>{{JSON.stringify(item.content, null, 2)}}</text>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+</view> 

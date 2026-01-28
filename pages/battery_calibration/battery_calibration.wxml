@@ -1,0 +1,48 @@
+<view class="container">
+  <view class="header">
+    <view class="voltage-display">
+      <view class="voltage-value">{{voltage}}</view>
+      <view class="voltage-unit">V</view>
+    </view>
+    <view class="voltage-title">电池电压</view>
+  </view>
+  
+  <!-- 校准滑块 -->
+  <view class="calibration-section">
+    <view class="section-title">电压校准</view>
+    <view class="slider-container">
+      <slider 
+        min="60" 
+        max="84" 
+        step="0.1" 
+        value="{{voltage}}" 
+        activeColor="#c20c0c" 
+        backgroundColor="#e9e9e9" 
+        block-size="28" 
+        block-color="#c20c0c"
+        show-value="{{false}}"
+        bindchange="onVoltageChange"
+      />
+      <view class="slider-labels">
+        <view class="min-label">60V</view>
+        <view class="max-label">84V</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 说明信息 -->
+  <view class="info-section">
+    <view class="info-title">校准说明</view>
+    <view class="info-content">
+      <view class="info-item">1. 电池电压会影响剩余电量的计算准确度</view>
+      <view class="info-item">2. 如果显示的剩余电量与实际不符，可以通过调整电压进行校准</view>
+      <view class="info-item">3. 建议在电池充满电的状态下进行校准</view>
+      <view class="info-item">4. 标准满电电压为72V</view>
+    </view>
+  </view>
+  
+  <!-- 保存按钮 -->
+  <view class="button-container">
+    <button class="save-button" bindtap="saveVoltage">保存校准</button>
+  </view>
+</view> 

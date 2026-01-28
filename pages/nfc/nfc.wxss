@@ -1,0 +1,65 @@
+/* pages/nfc/nfc.wxss */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading-text {
+  font-size: 30rpx;
+  color: #666;
+  margin-top: 30rpx;
+}
+
+.nfc-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx;
+  text-align: center;
+}
+
+.error-icon {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background-color: #ffcc00;
+  color: white;
+  font-size: 80rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30rpx;
+}
+
+.error-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.error-message {
+  font-size: 30rpx;
+  color: #666;
+  margin-bottom: 40rpx;
+  line-height: 1.5;
+}
+
+.retry-button {
+  background-color: #c20c0c;
+  color: white;
+  font-size: 30rpx;
+  padding: 20rpx 60rpx;
+  border-radius: 40rpx;
+}

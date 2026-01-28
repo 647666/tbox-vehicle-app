@@ -1,0 +1,69 @@
+<!--pages/vehicle_management/vehicle_management.wxml-->
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">〈</text>
+    </view>
+    <view class="page-title">车辆列表</view>
+    <view class="right-placeholder"></view>
+  </view>
+  
+  <!-- 寻车状态显示 -->
+  <view class="find-status" wx:if="{{findStatus !== 'idle'}}">
+    <view class="status-content">
+      <view class="status-icon {{findStatus}}">
+        <text wx:if="{{findStatus === 'finding'}}">🔍</text>
+        <text wx:elif="{{findStatus === 'success'}}">✅</text>
+        <text wx:elif="{{findStatus === 'error'}}">❌</text>
+      </view>
+      <view class="status-message">{{findMessage}}</view>
+    </view>
+  </view>
+  
+  <!-- 车辆列表 -->
+  <view class="vehicle-list">
+    <block wx:for="{{vehicles}}" wx:key="imei">
+      <view class="vehicle-card" bindtap="viewVehicleDetail" data-index="{{index}}">
+        <!-- 车辆信息 -->
+        <view class="vehicle-info">
+          <view class="vehicle-imei">IMEI: {{item.imei}}</view>
+          
+          <!-- 车辆图片和名称 -->
+          <view class="vehicle-content">
+            <image class="vehicle-image" src="{{item.image}}" mode="aspectFit"></image>
+            <view class="vehicle-details">
+              <view class="vehicle-name">{{item.name}}</view>
+              <view class="vehicle-time">{{item.time}}</view>
+            </view>
+          </view>
+          
+          <!-- 当前车辆标记 -->
+          <view class="current-tag" wx:if="{{item.isCurrent}}">当前车辆</view>
+        </view>
+        
+        <!-- 操作按钮区域 -->
+        <view class="vehicle-actions">
+          <!-- 寻车按钮（仅当前车辆显示） -->
+          <view class="find-btn {{isFindingVehicle ? 'finding' : ''}}" 
+                bindtap="findVehicle" 
+                wx:if="{{item.isCurrent}}"
+                catchtap="findVehicle">
+            <text class="find-icon">🔍</text>
+            <text class="find-text">{{isFindingVehicle ? '寻车中...' : '寻车'}}</text>
+          </view>
+          
+          <!-- 更多选项按钮 -->
+          <view class="more-options" catchtap="showVehicleOptions" data-index="{{index}}">
+            <text class="options-icon">⋮</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+  
+  <!-- 添加车辆按钮 -->
+  <view class="add-vehicle-btn" bindtap="addVehicle" wx:if="{{showAddButton}}">
+    <text class="add-icon">+</text>
+  </view>
+</view>
